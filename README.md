@@ -10,7 +10,7 @@
 
 [![GitHub Actions][github-actions-badge]][github-actions] [![License][license-badge]](LICENSE) [![NPM version][npm-version-badge]][npm-package]
 
-Comrak markdown parser compiled to WebAssembly with JavaScript bindings. Documentation is avaliable at https://npmx.dev/package-docs/comrak-wasm/.
+Comrak markdown parser compiled to WebAssembly with JavaScript bindings. Documentation is avaliable at <https://npmx.dev/package-docs/comrak-wasm/>.
 
 ## Usage
 
@@ -47,15 +47,19 @@ console.log(html);
 
 ```js
 import { createReadStream } from "node:fs";
-import { fileURLToPath } from "node:url";
 import init, { markdownToHtml } from "comrak-wasm";
+import { fileURLToPath } from "node:url";
 
-const wasmModuleResponse = new Response(
-    createReadStream("comrak-wasm/comrak_wasm_bg.wasm"),
-);
-wasmModuleResponse.headers.set("Content-Type", "application/wasm");
-
-await init({ module_or_path: wasmModuleResponse });
+await init({
+    module_or_path: new Response(
+        createReadStream(
+            fileURLToPath(
+                import.meta.resolve("comrak-wasm/comrak_wasm_bg.wasm"),
+            ),
+        ),
+        { headers: { "Content-Type": "application/wasm" } },
+    ),
+});
 const html = markdownToHtml(/* ... */);
 ```
 
@@ -101,13 +105,9 @@ import init, { markdownToHtml } from "comrak-wasm";
 
 await init({
     module_or_path: fetch(
-        // https://unpkg.com/comrak-wasm@^0.0.1/comrak_wasm_bg.wasm
-        "https://esm.sh/comrak-wasm@^0.0.1/comrak_wasm_bg.wasm",
-        {
-            headers: {
-                Accept: "application/wasm",
-            },
-        },
+        // https://unpkg.com/comrak-wasm@^0.0.12/comrak_wasm_bg.wasm
+        "https://esm.sh/comrak-wasm@^0.0.12/comrak_wasm_bg.wasm",
+        { headers: { Accept: "application/wasm" } },
     ),
 });
 const html = markdownToHtml(/* ... */);
