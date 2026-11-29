@@ -20,18 +20,18 @@
         "@commitlint/types": "^21.2.3",
         "@j178/prek": "^0.5.7",
         "binaryen": "^132.0.0",
-        "oxfmt": "^0.74.0",
+        "oxfmt": "^0.80.0",
         "wasm-pack": "^0.15.0"
     },
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.9.1",
+            "version": "12.23.0",
             "onFail": "download"
         },
         "runtime": {
             "name": "node",
-            "version": "^24.21.0",
+            "version": "^26.13.0",
             "onFail": "download"
         }
     }
