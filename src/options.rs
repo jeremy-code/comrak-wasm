@@ -144,6 +144,15 @@ pub struct Extension<'c> {
     /// > Something of note
     /// ```
     pub alerts: bool,
+    /// Enables Obsidian style callouts.
+    ///
+    /// A callout starts with a block quote marker followed by `[!type]`
+    ///
+    /// ```markdown
+    /// > [!warning]
+    /// > Watch out
+    /// ```
+    pub ofm_callouts: bool,
     /// Enables math using dollar syntax.
     ///
     /// ```markdown
@@ -182,6 +191,8 @@ pub struct Extension<'c> {
     ///
     /// [0]: Self::wikilinks_title_before_pipe
     pub wikilinks_title_after_pipe: bool,
+    /// Ignore wikilink-style embeds.
+    pub wikilinks_ignore_embeds: bool,
     /// Enables wikilinks using title before pipe syntax.
     ///
     /// ```markdown
