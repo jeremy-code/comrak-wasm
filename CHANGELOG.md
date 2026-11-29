@@ -1,5 +1,14 @@
 # comrak-wasm
 
+## 0.0.13
+
+### Patch Changes
+
+- ab042ed: chore: update to Comrak 0.59.0
+
+    - In Comrak 1.0.0, structs are now non-exhaustive, meaning serde with is no
+      longer viable
+
 ## 0.0.12
 
 ### Patch Changes
